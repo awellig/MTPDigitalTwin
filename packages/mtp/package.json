@@ -1,0 +1,25 @@
+{
+  "name": "@biomanuf/mtp",
+  "version": "1.0.0", 
+  "description": "D2O Recipe to MTP-lite Manifest Generator",
+  "main": "dist/index.js",
+  "bin": {
+    "mtp-gen": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "clean": "rimraf dist",
+    "generate": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@biomanuf/shared": "file:../shared",
+    "zod": "^3.22.4",
+    "commander": "^11.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.2.2",
+    "@types/node": "^20.8.0",
+    "rimraf": "^5.0.5"
+  }
+}

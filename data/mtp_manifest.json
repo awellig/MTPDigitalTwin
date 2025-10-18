@@ -1,0 +1,496 @@
+{
+  "manifestId": "MTP-D2O-REC-LONZA-001",
+  "version": "1.0.0",
+  "created": "2025-10-18T10:00:00Z",
+  "modules": [
+    {
+      "name": "RM-01",
+      "class": "ReactorModule",
+      "description": "Bioreactor for cell culture production",
+      "services": [
+        {
+          "name": "Start",
+          "methodNodeId": "ns=1;s=RM-01.Start"
+        },
+        {
+          "name": "Stop", 
+          "methodNodeId": "ns=1;s=RM-01.Stop"
+        },
+        {
+          "name": "Hold",
+          "methodNodeId": "ns=1;s=RM-01.Hold"
+        },
+        {
+          "name": "SIP",
+          "methodNodeId": "ns=1;s=RM-01.SIP",
+          "description": "Steam-In-Place sterilization cycle"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "TemperatureSP",
+          "dataType": "Double",
+          "unit": "C",
+          "nodeId": "ns=1;s=RM-01.TemperatureSP",
+          "default": 36.5,
+          "min": 30,
+          "max": 40
+        },
+        {
+          "name": "TemperaturePV",
+          "dataType": "Double",
+          "unit": "C",
+          "nodeId": "ns=1;s=RM-01.TemperaturePV",
+          "readOnly": true
+        },
+        {
+          "name": "AgitatorRPM",
+          "dataType": "Int32",
+          "unit": "rpm",
+          "nodeId": "ns=1;s=RM-01.AgitatorRPM",
+          "default": 800,
+          "min": 300,
+          "max": 1200
+        },
+        {
+          "name": "DO",
+          "dataType": "Double",
+          "unit": "%",
+          "nodeId": "ns=1;s=RM-01.DO",
+          "readOnly": true,
+          "min": 0,
+          "max": 100
+        },
+        {
+          "name": "pH",
+          "dataType": "Double",
+          "nodeId": "ns=1;s=RM-01.pH",
+          "readOnly": true,
+          "precision": 2
+        },
+        {
+          "name": "FoamLevel",
+          "dataType": "Double",
+          "unit": "%",
+          "nodeId": "ns=1;s=RM-01.Foam",
+          "readOnly": true,
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "alarms": [
+        {
+          "name": "TempHigh",
+          "nodeId": "ns=1;s=RM-01.TempHigh",
+          "severity": 700,
+          "description": "Temperature above 38°C"
+        },
+        {
+          "name": "pHLow",
+          "nodeId": "ns=1;s=RM-01.pHLow", 
+          "severity": 600,
+          "description": "pH below 6.8"
+        },
+        {
+          "name": "DOLow",
+          "nodeId": "ns=1;s=RM-01.DOLow",
+          "severity": 600,
+          "description": "Dissolved oxygen below 30%"
+        }
+      ],
+      "processDisplays": [
+        {
+          "page": "RM-01 Overview",
+          "widgets": [
+            {
+              "kind": "Gauge",
+              "label": "Temp PV (°C)",
+              "bind": "ns=1;s=RM-01.TemperaturePV",
+              "min": 30,
+              "max": 40
+            },
+            {
+              "kind": "Slider",
+              "label": "Temp SP (°C)",
+              "bind": "ns=1;s=RM-01.TemperatureSP",
+              "min": 30,
+              "max": 40,
+              "step": 0.1
+            },
+            {
+              "kind": "Numeric",
+              "label": "RPM",
+              "bind": "ns=1;s=RM-01.AgitatorRPM"
+            },
+            {
+              "kind": "Gauge",
+              "label": "DO (%)",
+              "bind": "ns=1;s=RM-01.DO",
+              "min": 0,
+              "max": 100
+            },
+            {
+              "kind": "Numeric",
+              "label": "pH",
+              "bind": "ns=1;s=RM-01.pH",
+              "precision": 2
+            },
+            {
+              "kind": "Alarm",
+              "label": "High Temp",
+              "bind": "ns=1;s=RM-01.TempHigh"
+            },
+            {
+              "kind": "Button",
+              "label": "Start",
+              "invoke": "ns=1;s=RM-01.Start"
+            },
+            {
+              "kind": "Button",
+              "label": "Hold",
+              "invoke": "ns=1;s=RM-01.Hold"
+            },
+            {
+              "kind": "Trend",
+              "label": "Temp/DO Trend",
+              "series": ["ns=1;s=RM-01.TemperaturePV", "ns=1;s=RM-01.DO"],
+              "windowSec": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BP-01",
+      "class": "BufferPrep",
+      "description": "Buffer preparation tank",
+      "services": [
+        {
+          "name": "Fill",
+          "methodNodeId": "ns=1;s=BP-01.Fill"
+        },
+        {
+          "name": "Mix",
+          "methodNodeId": "ns=1;s=BP-01.Mix"
+        },
+        {
+          "name": "Transfer",
+          "methodNodeId": "ns=1;s=BP-01.Transfer"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "Level",
+          "dataType": "Double",
+          "unit": "L",
+          "nodeId": "ns=1;s=BP-01.Level",
+          "readOnly": true,
+          "min": 0,
+          "max": 1000
+        },
+        {
+          "name": "pH",
+          "dataType": "Double",
+          "nodeId": "ns=1;s=BP-01.pH",
+          "readOnly": true,
+          "precision": 2
+        },
+        {
+          "name": "Conductivity",
+          "dataType": "Double",
+          "unit": "mS/cm",
+          "nodeId": "ns=1;s=BP-01.Cond",
+          "readOnly": true,
+          "precision": 2
+        },
+        {
+          "name": "TemperaturePV",
+          "dataType": "Double",
+          "unit": "C",
+          "nodeId": "ns=1;s=BP-01.TemperaturePV",
+          "readOnly": true
+        }
+      ],
+      "alarms": [
+        {
+          "name": "Overfill",
+          "nodeId": "ns=1;s=BP-01.Overfill",
+          "severity": 600,
+          "description": "Tank level above 950L"
+        },
+        {
+          "name": "MixFault",
+          "nodeId": "ns=1;s=BP-01.MixFault",
+          "severity": 500,
+          "description": "Mixer motor fault"
+        }
+      ],
+      "processDisplays": [
+        {
+          "page": "BP-01 Buffer Prep",
+          "widgets": [
+            {
+              "kind": "Gauge",
+              "label": "Level (L)",
+              "bind": "ns=1;s=BP-01.Level",
+              "min": 0,
+              "max": 1000
+            },
+            {
+              "kind": "Numeric",
+              "label": "pH",
+              "bind": "ns=1;s=BP-01.pH",
+              "precision": 2
+            },
+            {
+              "kind": "Numeric",
+              "label": "Conductivity",
+              "bind": "ns=1;s=BP-01.Cond",
+              "precision": 2
+            },
+            {
+              "kind": "Button",
+              "label": "Fill",
+              "invoke": "ns=1;s=BP-01.Fill"
+            },
+            {
+              "kind": "Button",
+              "label": "Mix",
+              "invoke": "ns=1;s=BP-01.Mix"
+            },
+            {
+              "kind": "Button",
+              "label": "Transfer",
+              "invoke": "ns=1;s=BP-01.Transfer"
+            },
+            {
+              "kind": "Alarm",
+              "label": "Overfill",
+              "bind": "ns=1;s=BP-01.Overfill"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CH-01",
+      "class": "Chromatography",
+      "description": "Protein purification chromatography column",
+      "services": [
+        {
+          "name": "Prime",
+          "methodNodeId": "ns=1;s=CH-01.Prime"
+        },
+        {
+          "name": "Load",
+          "methodNodeId": "ns=1;s=CH-01.Load"
+        },
+        {
+          "name": "Elute",
+          "methodNodeId": "ns=1;s=CH-01.Elute"
+        },
+        {
+          "name": "Regenerate",
+          "methodNodeId": "ns=1;s=CH-01.Regenerate"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "FlowRate",
+          "dataType": "Double",
+          "unit": "mL/min",
+          "nodeId": "ns=1;s=CH-01.Flow",
+          "min": 5,
+          "max": 50,
+          "default": 20
+        },
+        {
+          "name": "UV280",
+          "dataType": "Double",
+          "unit": "AU",
+          "nodeId": "ns=1;s=CH-01.UV",
+          "readOnly": true,
+          "precision": 3
+        },
+        {
+          "name": "Pressure",
+          "dataType": "Double",
+          "unit": "bar",
+          "nodeId": "ns=1;s=CH-01.Pressure",
+          "readOnly": true,
+          "min": 0.2,
+          "max": 3.5,
+          "precision": 2
+        },
+        {
+          "name": "ColumnVolume",
+          "dataType": "Double",
+          "unit": "CV",
+          "nodeId": "ns=1;s=CH-01.CV",
+          "readOnly": true,
+          "precision": 1
+        }
+      ],
+      "alarms": [
+        {
+          "name": "OverPressure",
+          "nodeId": "ns=1;s=CH-01.OverPressure",
+          "severity": 700,
+          "description": "System pressure above 3.5 bar"
+        },
+        {
+          "name": "UVHigh",
+          "nodeId": "ns=1;s=CH-01.UVHigh",
+          "severity": 500,
+          "description": "UV280 peak detection"
+        }
+      ],
+      "processDisplays": [
+        {
+          "page": "CH-01 Chromatography",
+          "widgets": [
+            {
+              "kind": "Numeric",
+              "label": "Flow (mL/min)",
+              "bind": "ns=1;s=CH-01.Flow"
+            },
+            {
+              "kind": "Gauge",
+              "label": "Pressure (bar)",
+              "bind": "ns=1;s=CH-01.Pressure",
+              "min": 0.2,
+              "max": 3.5
+            },
+            {
+              "kind": "Trend",
+              "label": "UV280",
+              "series": ["ns=1;s=CH-01.UV"],
+              "windowSec": 600
+            },
+            {
+              "kind": "Button",
+              "label": "Prime",
+              "invoke": "ns=1;s=CH-01.Prime"
+            },
+            {
+              "kind": "Button",
+              "label": "Load",
+              "invoke": "ns=1;s=CH-01.Load"
+            },
+            {
+              "kind": "Button",
+              "label": "Elute",
+              "invoke": "ns=1;s=CH-01.Elute"
+            },
+            {
+              "kind": "Button",
+              "label": "Regenerate",
+              "invoke": "ns=1;s=CH-01.Regenerate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SF-01",
+      "class": "SterileFiltration",
+      "description": "Final sterile filtration unit",
+      "services": [
+        {
+          "name": "Start",
+          "methodNodeId": "ns=1;s=SF-01.Start"
+        },
+        {
+          "name": "Stop",
+          "methodNodeId": "ns=1;s=SF-01.Stop"
+        },
+        {
+          "name": "IntegrityTest",
+          "methodNodeId": "ns=1;s=SF-01.IT",
+          "description": "Filter integrity test procedure"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "InletPressure",
+          "dataType": "Double",
+          "unit": "bar",
+          "nodeId": "ns=1;s=SF-01.PIn",
+          "readOnly": true,
+          "min": 0.2,
+          "max": 2.0,
+          "precision": 2
+        },
+        {
+          "name": "DeltaP",
+          "dataType": "Double",
+          "unit": "bar",
+          "nodeId": "ns=1;s=SF-01.DeltaP",
+          "readOnly": true,
+          "min": 0.05,
+          "max": 1.2,
+          "precision": 3
+        },
+        {
+          "name": "FlowRate",
+          "dataType": "Double",
+          "unit": "L/h",
+          "nodeId": "ns=1;s=SF-01.Flow",
+          "min": 5,
+          "max": 50,
+          "default": 25
+        }
+      ],
+      "alarms": [
+        {
+          "name": "IntegrityFail",
+          "nodeId": "ns=1;s=SF-01.ITFail",
+          "severity": 700,
+          "description": "Filter integrity test failure"
+        },
+        {
+          "name": "DeltaPHigh",
+          "nodeId": "ns=1;s=SF-01.DeltaPHigh",
+          "severity": 600,
+          "description": "Differential pressure above 1.0 bar"
+        }
+      ],
+      "processDisplays": [
+        {
+          "page": "SF-01 Sterile Filtration",
+          "widgets": [
+            {
+              "kind": "Gauge",
+              "label": "Inlet P (bar)",
+              "bind": "ns=1;s=SF-01.PIn",
+              "min": 0.2,
+              "max": 2.0
+            },
+            {
+              "kind": "Gauge",
+              "label": "ΔP (bar)",
+              "bind": "ns=1;s=SF-01.DeltaP",
+              "min": 0.05,
+              "max": 1.2
+            },
+            {
+              "kind": "Numeric",
+              "label": "Flow (L/h)",
+              "bind": "ns=1;s=SF-01.Flow"
+            },
+            {
+              "kind": "Button",
+              "label": "Integrity Test",
+              "invoke": "ns=1;s=SF-01.IT"
+            },
+            {
+              "kind": "Alarm",
+              "label": "ΔP High",
+              "bind": "ns=1;s=SF-01.DeltaPHigh"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@biomanuf/opcua-server",
+  "version": "1.0.0",
+  "description": "OPC UA simulation server for MTP equipment",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/server.ts",
+    "start": "node dist/server.js",
+    "clean": "rimraf dist"
+  },
+  "dependencies": {
+    "@biomanuf/shared": "file:../shared",
+    "node-opcua": "^2.118.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.2.2",
+    "@types/node": "^20.8.0",
+    "ts-node": "^10.9.1",
+    "rimraf": "^5.0.5"
+  }
+}

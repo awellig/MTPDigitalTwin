@@ -1,0 +1,152 @@
+{
+  "recipeId": "REC-LONZA-001",
+  "name": "Monoclonal Antibody Production - Upstream to Sterile Fill",
+  "description": "Simplified biologics manufacturing process from buffer preparation through sterile filtration",
+  "created": "2025-10-18T10:00:00Z",
+  "equipment": ["BP-01", "RM-01", "CH-01", "SF-01"],
+  "steps": [
+    {
+      "id": "STEP-001",
+      "name": "Prepare Culture Medium",
+      "equipment": "BP-01",
+      "operation": "Fill",
+      "parameters": {
+        "targetVolume": 800,
+        "targetpH": 7.2,
+        "targetConductivity": 12.5
+      },
+      "duration": 30
+    },
+    {
+      "id": "STEP-002", 
+      "name": "Mix and Verify Buffer",
+      "equipment": "BP-01",
+      "operation": "Mix",
+      "parameters": {
+        "mixSpeed": 150,
+        "mixDuration": 15
+      },
+      "duration": 15
+    },
+    {
+      "id": "STEP-003",
+      "name": "Transfer to Bioreactor",
+      "equipment": "BP-01", 
+      "operation": "Transfer",
+      "parameters": {
+        "transferRate": 50,
+        "targetLevel": 750
+      },
+      "duration": 20
+    },
+    {
+      "id": "STEP-004",
+      "name": "Sterilize Bioreactor",
+      "equipment": "RM-01",
+      "operation": "SIP",
+      "parameters": {
+        "sipTemperature": 121,
+        "sipDuration": 30
+      },
+      "duration": 60,
+      "temperature": 121
+    },
+    {
+      "id": "STEP-005",
+      "name": "Start Cell Culture",
+      "equipment": "RM-01",
+      "operation": "Start", 
+      "parameters": {
+        "targetTemperature": 36.5,
+        "agitatorRPM": 800,
+        "targetDO": 50,
+        "targetpH": 7.0
+      },
+      "duration": 7200,
+      "temperature": 36.5
+    },
+    {
+      "id": "STEP-006",
+      "name": "Harvest Culture",
+      "equipment": "RM-01",
+      "operation": "Stop",
+      "parameters": {
+        "harvestVolume": 700
+      },
+      "duration": 30
+    },
+    {
+      "id": "STEP-007",
+      "name": "Prime Chromatography Column",
+      "equipment": "CH-01",
+      "operation": "Prime",
+      "parameters": {
+        "flowRate": 25,
+        "primeVolume": 5
+      },
+      "duration": 15
+    },
+    {
+      "id": "STEP-008", 
+      "name": "Load Culture Harvest",
+      "equipment": "CH-01",
+      "operation": "Load",
+      "parameters": {
+        "loadFlowRate": 20,
+        "loadVolume": 650
+      },
+      "duration": 45
+    },
+    {
+      "id": "STEP-009",
+      "name": "Elute Product", 
+      "equipment": "CH-01",
+      "operation": "Elute",
+      "parameters": {
+        "eluteFlowRate": 15,
+        "eluteVolume": 3
+      },
+      "duration": 20
+    },
+    {
+      "id": "STEP-010",
+      "name": "Regenerate Column",
+      "equipment": "CH-01",
+      "operation": "Regenerate",
+      "parameters": {
+        "regenFlowRate": 30,
+        "regenVolume": 10
+      },
+      "duration": 25
+    },
+    {
+      "id": "STEP-011",
+      "name": "Filter Integrity Test",
+      "equipment": "SF-01",
+      "operation": "IntegrityTest",
+      "parameters": {
+        "testPressure": 1.5
+      },
+      "duration": 10
+    },
+    {
+      "id": "STEP-012",
+      "name": "Sterile Filtration",
+      "equipment": "SF-01", 
+      "operation": "Start",
+      "parameters": {
+        "filtrationFlowRate": 30,
+        "targetVolume": 2.8
+      },
+      "duration": 15
+    }
+  ],
+  "metadata": {
+    "author": "Process Development Team",
+    "batchSize": "3L",
+    "expectedYield": "2.8L",
+    "cellLine": "CHO-S", 
+    "product": "Monoclonal Antibody XYZ",
+    "processType": "Fed-Batch"
+  }
+}
